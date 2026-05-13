@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiverr Growth Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1dbf73;
+            --bg: #0a0e12;
+            --card: #161c24;
+            --text: #ffffff;
+            --text-dim: #919eab;
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 40px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+        .logo { font-size: 24px; font-weight: 600; color: var(--primary); }
+        .controls { display: flex; gap: 12px; align-items: center; }
+        
+        select { background: var(--card); color: white; border: 1px solid var(--primary); padding: 8px; border-radius: 8px; outline: none; cursor: pointer; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-bottom: 40px; }
+        .card { background: var(--card); padding: 24px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); transition: transform 0.2s; }
+        .card:hover { transform: translateY(-4px); }
+        .label { color: var(--text-dim); font-size: 14px; margin-bottom: 8px; }
+        .value { font-size: 32px; font-weight: 600; }
+        .unit { font-size: 16px; color: var(--primary); margin-left: 4px; }
+
+        .section-title { font-size: 20px; font-weight: 600; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+        .table-container { background: var(--card); border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background: rgba(255,255,255,0.02); padding: 16px 24px; font-size: 12px; text-transform: uppercase; color: var(--text-dim); }
+        td { padding: 16px 24px; border-top: 1px solid rgba(255,255,255,0.05); }
+        .status { padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+        .status.valid { background: rgba(29, 191, 115, 0.1); color: #1dbf73; }
+
+        .breakdown { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+        .tag { background: rgba(255,255,255,0.05); padding: 8px 16px; border-radius: 100px; font-size: 14px; display: flex; gap: 8px; }
+        .tag span { font-weight: 600; }
+
+        .refresh-btn { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">fiverr. <span style="color:white">Growth</span></div>
+            <div class="controls">
+                <select id="sellerSelector" onchange="fetchData()">
+                    <option value="Seller-A">Seller-A (Google)</option>
+                    <option value="Seller-B">Seller-B (Ynet)</option>
+                </select>
+                <button class="refresh-btn" onclick="fetchData()">Refresh</button>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="label">Total Earned</div>
+                <div class="value" id="totalCredits">0.00<span class="unit">$</span></div>
+            </div>
+            <div class="card">
+                <div class="label">Today's Earnings</div>
+                <div class="value" id="todayCredits">0.00<span class="unit">$</span></div>
+            </div>
+            <div class="card">
+                <div class="label">Total Clicks</div>
+                <div class="value" id="totalClicks">0</div>
+            </div>
+            <div class="card">
+                <div class="label">Conversion Rate</div>
+                <div class="value" id="conversionRate">0%</div>
+            </div>
+        </div>
+
+        <div class="section-title">Status Breakdown</div>
+        <div class="breakdown" id="statusBreakdown"></div>
+
+        <div class="section-title">Recent Rewards</div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Slug</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="recentRewards"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        async function fetchData() {
+            const sellerId = document.getElementById('sellerSelector').value;
+            const res = await fetch('/api/dashboard/credits', {
+                headers: { 'x-seller-id': sellerId }
+            });
+            const data = await res.json();
+
+            document.getElementById('totalCredits').innerHTML = `${data.summary.totalCreditsEarned.toFixed(2)}<span class="unit">$</span>`;
+            document.getElementById('todayCredits').innerHTML = `${data.summary.todayCreditsEarned.toFixed(2)}<span class="unit">$</span>`;
+            document.getElementById('totalClicks').innerText = data.summary.totalClicks;
+            document.getElementById('conversionRate').innerText = `${(data.summary.conversionRate * 100).toFixed(1)}%`;
+
+            // Breakdown
+            const breakdown = document.getElementById('statusBreakdown');
+            breakdown.innerHTML = '';
+            for (const [key, val] of Object.entries(data.statusBreakdown)) {
+                if (val > 0) {
+                    breakdown.innerHTML += `<div class="tag">${key}: <span>${val}</span></div>`;
+                }
+            }
+
+            // Table
+            const table = document.getElementById('recentRewards');
+            table.innerHTML = '';
+            data.recentRewards.forEach(r => {
+                const row = `<tr>
+                    <td>${new Date(r.awardedAt).toLocaleTimeString()}</td>
+                    <td><code>${r.slug}</code></td>
+                    <td>$${r.amount}</td>
+                    <td><span class="status valid">REWARDED</span></td>
+                </tr>`;
+                table.innerHTML += row;
+            });
+        }
+
+        fetchData();
+        setInterval(fetchData, 5000); // Auto-refresh every 5s
+    </script>
+</body>
+</html>
