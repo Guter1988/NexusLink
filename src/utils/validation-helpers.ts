@@ -10,7 +10,7 @@ export function isInternalReferer(referer?: string): boolean {
   if (!referer) return false;
   try {
     const url = new URL(referer);
-    return url.hostname === 'fiverr.com' || url.hostname.endsWith('.fiverr.com');
+    return url.hostname === 'FusionLink.com' || url.hostname.endsWith('.FusionLink.com');
   } catch {
     return false;
   }

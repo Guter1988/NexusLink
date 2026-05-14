@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { serializerCompiler, validatorCompiler, ZodTypeProvider } from 'fastify-type-provider-zod';
 import { fileURLToPath } from 'url';
 import { nanoid } from 'nanoid';
-import { isValidFiverrUrl } from './utils/url-validator';
+import { isValidFusionLinkUrl } from './utils/url-validator';
 import { ClickService } from './services/ClickService';
 import { CreditService } from './services/CreditService';
 import { StatsService } from './services/StatsService';
@@ -40,8 +40,8 @@ export function buildApp() {
     const { url } = req.body;
     const sellerId = (req as any).user.id;
 
-    if (!isValidFiverrUrl(url)) {
-      return reply.status(400).send({ error: 'Invalid Fiverr URL' });
+    if (!isValidFusionLinkUrl(url)) {
+      return reply.status(400).send({ error: 'Invalid FusionLink URL' });
     }
 
     const slug = nanoid(6);

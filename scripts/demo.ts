@@ -2,7 +2,7 @@ import { buildApp } from '../src/app';
 
 async function runDemo() {
   const app = buildApp();
-  console.log('🚀 Starting Fiverr Shareable Links E2E Demo...\n');
+  console.log('🚀 Starting FusionLink Shareable Links E2E Demo...\n');
 
   // 1. Create Link for Seller-A
   console.log('--- Step 1: Seller-A creates a Google short link ---');

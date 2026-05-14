@@ -1,4 +1,4 @@
-# Fiverr Shareable Links Backend
+# FusionLink Shareable Links Backend
 
 ## 🏗️ Architecture Overview
 This system is built using a **Clean Architecture** pattern, separating the high-traffic redirect layer from the transactional credit logic.
@@ -34,5 +34,5 @@ Validates the destination URL -> Generates a slug -> Persists to DB -> **Pre-war
    curl -X POST http://localhost:3000/api/links \
      -H "Content-Type: application/json" \
      -H "x-seller-id: seller_123" \
-     -d '{"url": "https://www.fiverr.com/username/my-gig"}'
+     -d '{"url": "https://www.FusionLink.com/username/my-gig"}'
    ```
