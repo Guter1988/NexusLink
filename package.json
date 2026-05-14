@@ -1,7 +1,7 @@
 {
-  "name": "FusionLink-shareable-links",
+  "name": "NexusLink-shareable-links",
   "version": "1.0.0",
-  "description": "FusionLink Growth Engineering Take-Home",
+  "description": "NexusLink Growth Engineering Take-Home",
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",

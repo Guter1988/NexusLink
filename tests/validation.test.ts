@@ -1,13 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { isValidFusionLinkUrl } from '../src/utils/url-validator';
+import { isValidNexusLinkUrl } from '../src/utils/url-validator';
 import { isBot, isInternalReferer } from '../src/utils/validation-helpers';
 
 describe('Validation Helpers', () => {
-  it('should validate FusionLink domains correctly', () => {
-    expect(isValidFusionLinkUrl('https://FusionLink.com/gigs')).toBe(true);
-    expect(isValidFusionLinkUrl('https://pro.FusionLink.com')).toBe(true);
-    expect(isValidFusionLinkUrl('https://FusionLinkvids.com/123')).toBe(true);
-    expect(isValidFusionLinkUrl('https://google.com')).toBe(false);
+  it('should validate NexusLink domains correctly', () => {
+    expect(isValidNexusLinkUrl('https://NexusLink.com/gigs')).toBe(true);
+    expect(isValidNexusLinkUrl('https://pro.NexusLink.com')).toBe(true);
+    expect(isValidNexusLinkUrl('https://NexusLinkvids.com/123')).toBe(true);
+    expect(isValidNexusLinkUrl('https://google.com')).toBe(false);
   });
 
   it('should detect bots', () => {
@@ -16,7 +16,7 @@ describe('Validation Helpers', () => {
   });
 
   it('should detect internal referers', () => {
-    expect(isInternalReferer('https://FusionLink.com/search')).toBe(true);
+    expect(isInternalReferer('https://NexusLink.com/search')).toBe(true);
     expect(isInternalReferer('https://linkedin.com')).toBe(false);
   });
 });

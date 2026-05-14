@@ -1,21 +1,21 @@
-# FusionLink Shareable Links - 4C Architecture
+# NexusLink Shareable Links - 4C Architecture
 
-This document provides a comprehensive breakdown of the FusionLink Shareable Links system, following the C4 model for software architecture.
+This document provides a comprehensive breakdown of the NexusLink Shareable Links system, following the C4 model for software architecture.
 
 ---
 
 ## 🎯 1. CONTEXT
 
 ### Business Problem Statement
-FusionLink sellers lack a professional way to share their services off-platform while maintaining attribution. This system incentivizes sellers to drive external traffic by providing clean, trackable short URLs and rewarding unique, valid traffic with FusionLink credits.
+NexusLink sellers lack a professional way to share their services off-platform while maintaining attribution. This system incentivizes sellers to drive external traffic by providing clean, trackable short URLs and rewarding unique, valid traffic with NexusLink credits.
 
 ### User Personas
 *   **The Seller:** Creates and shares short links on LinkedIn, Twitter, and Instagram. Wants clean URLs and transparent reward tracking.
-*   **The Buyer:** Clicks on a shared link and is redirected instantly to a FusionLink gig or profile.
+*   **The Buyer:** Clicks on a shared link and is redirected instantly to a NexusLink gig or profile.
 
 ### System Boundaries
 *   **In-Scope:** Link generation, high-speed redirection, click validation (fraud/bot detection), credit ledger management.
-*   **External:** FusionLink Auth (IDP), FusionLink Core (Gig/Profile pages), External Social Networks (LinkedIn, etc.).
+*   **External:** NexusLink Auth (IDP), NexusLink Core (Gig/Profile pages), External Social Networks (LinkedIn, etc.).
 
 ### System Context Diagram
 ```mermaid
@@ -24,10 +24,10 @@ graph TB
         Buyer[👤 Buyer]
         Seller[👤 Seller]
         Socials[📱 Social Media / LinkedIn]
-        FusionLinkCore[🌐 FusionLink.com / Core Gigs]
+        NexusLinkCore[🌐 NexusLink.com / Core Gigs]
     end
     
-    subgraph FusionLinkLinks["FusionLink Links System"]
+    subgraph NexusLinkLinks["NexusLink Links System"]
         API[Fastify API Gateway]
         Redirector[Link Redirector]
     end
@@ -36,7 +36,7 @@ graph TB
     Seller -->|Shares Link| Socials
     Buyer -->|Clicks Link| Socials
     Socials -->|GET /s/:slug| Redirector
-    Redirector -->|302 Redirect| FusionLinkCore
+    Redirector -->|302 Redirect| NexusLinkCore
     Redirector -->|Processes Reward| API
 ```
 
@@ -123,7 +123,7 @@ sequenceDiagram
 
     B->>A: GET /s/:slug
     A->>R: Get original_url
-    R-->>A: https://FusionLink.com/...
+    R-->>A: https://NexusLink.com/...
     A-->>B: 302 Redirect
     Note over A,B: User is redirected in <50ms
     A->>Q: Push Click Event
@@ -177,4 +177,4 @@ The data model is normalized for consistency while using Redis for the performan
 ---
 
 ## 🚀 FINAL SUMMARY
-This architecture ensures FusionLink's growth system is **Scalable**, **Secure**, and **Auditable**. By decoupling the redirect path from the reward path, we maintain a premium user experience for buyers while protecting FusionLink's financial treasury from abuse.
+This architecture ensures NexusLink's growth system is **Scalable**, **Secure**, and **Auditable**. By decoupling the redirect path from the reward path, we maintain a premium user experience for buyers while protecting NexusLink's financial treasury from abuse.

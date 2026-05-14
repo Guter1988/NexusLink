@@ -1,8 +1,8 @@
 import { URL } from 'url';
 
-const ALLOWED_DOMAINS = ['FusionLink.com', 'FusionLinkvids.com', 'google.com', 'ynet.co.il', 'bing.com', 'facebook.com'];
+const ALLOWED_DOMAINS = ['NexusLink.com', 'NexusLinkvids.com', 'google.com', 'ynet.co.il', 'bing.com', 'facebook.com'];
 
-export function isValidFusionLinkUrl(input: string): boolean {
+export function isValidNexusLinkUrl(input: string): boolean {
   try {
     const parsed = new URL(input);
     const hostname = parsed.hostname.toLowerCase();

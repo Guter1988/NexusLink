@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { serializerCompiler, validatorCompiler, ZodTypeProvider } from 'fastify-type-provider-zod';
 import { fileURLToPath } from 'url';
 import { nanoid } from 'nanoid';
-import { isValidFusionLinkUrl } from './utils/url-validator';
+import { isValidNexusLinkUrl } from './utils/url-validator';
 import { ClickService } from './services/ClickService';
 import { CreditService } from './services/CreditService';
 import { StatsService } from './services/StatsService';
@@ -40,8 +40,8 @@ export function buildApp() {
     const { url } = req.body;
     const sellerId = (req as any).user.id;
 
-    if (!isValidFusionLinkUrl(url)) {
-      return reply.status(400).send({ error: 'Invalid FusionLink URL' });
+    if (!isValidNexusLinkUrl(url)) {
+      return reply.status(400).send({ error: 'Invalid NexusLink URL' });
     }
 
     const slug = nanoid(6);
